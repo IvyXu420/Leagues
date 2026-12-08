@@ -35,8 +35,6 @@ public partial class HomeViewModel : ObservableObject
     private volatile bool showingFeatureMode;
     public static readonly Phase PhaseMonitor = new();
 
-    public static ObservableCollection<string> LogEntries { get; } = [];
-
     private readonly Dispatcher dispatcher;
     private readonly DispatcherTimer clientPollTimer = new() { Interval = TimeSpan.FromSeconds(2) };
 

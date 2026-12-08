@@ -1,7 +1,7 @@
 using System.Windows.Controls;
 using Leagues.ViewModels;
 
-namespace Leagues;
+namespace Leagues.Views;
 
 public partial class MatchStatsView : UserControl
 {

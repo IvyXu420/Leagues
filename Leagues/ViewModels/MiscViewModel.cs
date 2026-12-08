@@ -8,6 +8,8 @@ public partial class MiscViewModel : ObservableObject
 {
     private readonly ClientSettings settings;
 
+    public static ObservableCollection<string> LogEntries { get; } = [];
+
     [ObservableProperty] public partial string SelectedLanguage { get; set; }
 
     // FIXME: The Tencent Client only supports these two language by default.

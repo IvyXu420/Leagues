@@ -6,6 +6,7 @@ namespace Leagues.Logging;
 public static class Logger
 {
     private static LogLevel logLevel = LogLevel.Info;
+
     public static void Info(string message)
     {
         if (logLevel <= LogLevel.Info)
@@ -32,11 +33,12 @@ public static class Logger
 
     private static void Log(string message, string level)
     {
-        // For thread affinity, we need to use the Dispatcher to update the ObservableCollection from a non-UI thread.:
+        // For thread affinity,
+        // we need to use the Dispatcher to update the ObservableCollection from a non-UI thread.
         // https://stackoverflow.com/questions/18331723
         Application.Current.Dispatcher.Invoke((Action)delegate
         {
-            HomeViewModel.LogEntries.Add($"{DateTime.Now:HH:m:ss} {level}: {message}");
+            MiscViewModel.LogEntries.Add($"{DateTime.Now:HH:m:ss} {level}: {message}");
         });
     }
 }
