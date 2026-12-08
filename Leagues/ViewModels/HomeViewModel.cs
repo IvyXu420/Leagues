@@ -157,7 +157,6 @@ public partial class HomeViewModel : ObservableObject
 
         if (!PhaseMonitor.IsMonitoring)
         {
-            SetStatus("Client detected, connecting to API...");
             var success = await PhaseMonitor.StartAsync();
             if (!success)
                 SetStatus("Failed to connect to API.");
