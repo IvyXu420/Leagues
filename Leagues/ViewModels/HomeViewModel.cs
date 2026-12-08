@@ -1,4 +1,3 @@
-using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -12,7 +11,7 @@ namespace Leagues.ViewModels;
 
 public partial class HomeViewModel : ObservableObject
 {
-    [ObservableProperty] public partial string StatusText { get; private set; } = "Checking Client...";
+    [ObservableProperty] public partial string StatusText { get; private set; } = "";
 
     [ObservableProperty] public partial Visibility LaunchClientVisibility { get; set; } = Visibility.Visible;
 
@@ -139,6 +138,8 @@ public partial class HomeViewModel : ObservableObject
         }
     }
 
+    private static byte _failureCount;
+
     private async Task RefreshUiAsync()
     {
         IsClientRunning = Credential.IsLeagueClientRunning();
@@ -150,17 +151,27 @@ public partial class HomeViewModel : ObservableObject
             return;
         }
 
+        // Client is running now
         if (!showingFeatureMode)
             ShowFeatureMode();
 
         if (!PhaseMonitor.IsMonitoring)
         {
+            SetStatus("Connecting to client...");
             var success = await PhaseMonitor.StartAsync();
             if (!success)
-                SetStatus("Failed to connect to API.");
+            {
+                _failureCount++;
+                // Retry mechanism due to in the early phase of client's launch,
+                // phase monitor may fail to start.
+                if (_failureCount >= 5)
+                    SetStatus("Client connection failed!");
+            }
+            else
+                _failureCount = 0;
         }
         else
-            SetStatus(""); // A normal status.
+            SetStatus(""); // Normal status.
     }
 
     private void ShowLaunchMode()
@@ -208,7 +219,7 @@ public partial class HomeViewModel : ObservableObject
         }
     }
 
-    private void OnPhaseMonitorError(object? sender, string message) => SetStatus(message);
+    private static void OnPhaseMonitorError(object? sender, string message) => Logger.Error(message);
 
     private void SetStatus(string message) => RunOnUiThread(() => StatusText = message);
 
