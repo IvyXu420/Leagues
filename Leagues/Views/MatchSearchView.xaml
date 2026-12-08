@@ -23,6 +23,8 @@
             Grid.Row="0"
             Style="{StaticResource MaterialDesignOutlinedTextBox}"
             materialDesign:HintAssist.Hint="Player Name"
+            materialDesign:HintAssist.HelperText="Search for the player's recent matches"
+            materialDesign:HintAssist.HelperTextFontSize="14"
             KeyDown="QueryMatch_OnEnterKeyDown"
             HorizontalAlignment="Stretch"
             Height="50" />
