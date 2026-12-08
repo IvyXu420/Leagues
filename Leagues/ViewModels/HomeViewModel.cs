@@ -28,7 +28,8 @@ public partial class HomeViewModel : ObservableObject
 
     [ObservableProperty] public partial string AutoAcceptButtonText { get; set; }
 
-    [ObservableProperty] public partial bool IsAutoAcceptEnabled { get; set; } = AppSettings.Config?.AutoAccept ?? false;
+    [ObservableProperty]
+    public partial bool IsAutoAcceptEnabled { get; set; } = AppSettings.Config?.AutoAccept ?? false;
 
     private volatile bool suppressNextAutoAccept;
     private volatile bool showingFeatureMode;
@@ -162,7 +163,7 @@ public partial class HomeViewModel : ObservableObject
                 SetStatus("Failed to connect to API.");
         }
         else
-            SetStatus("Client connected.");
+            SetStatus(""); // A normal status.
     }
 
     private void ShowLaunchMode()
