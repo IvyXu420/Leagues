@@ -14,7 +14,7 @@
     </UserControl.Resources>
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="150" />   <!-- search box -->
+            <RowDefinition Height="50" />   <!-- search box -->
             <RowDefinition Height="*" />      <!-- results list -->
             <RowDefinition Height="Auto" />   <!-- snackbar -->
         </Grid.RowDefinitions>
