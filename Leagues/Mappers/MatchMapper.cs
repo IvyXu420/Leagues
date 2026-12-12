@@ -11,17 +11,19 @@ public static class MatchMapper
 
     public static async Task<List<MatchSummary>?> ToSummaries(string playerName, int begIndex, int endIndex)
     {
-        // Fetch PUUID to cache the result.
+        // Convert player name into puuid.
         var summoner = await LcuNet.GetJsonAsync<SummonerDto>(
             LcuEndPoint.Summoner(playerName));
         if (summoner is null)
             return null;
+        var puuid = summoner.Puuid;
 
-        if (Cache.TryGetValue(summoner.Puuid, out var res))
+        // Is it in the cache?
+        if (Cache.TryGetValue(puuid, out var res))
             return res;
 
         // Not in the cache, then fetch them from the LCU API.
-        var history = await LcuNet.GetJsonAsync<MatchHistoryDto>(LcuEndPoint.MatchHistory(summoner.Puuid, begIndex, endIndex));
+        var history = await LcuNet.GetJsonAsync<MatchHistoryDto>(LcuEndPoint.MatchHistory(puuid, begIndex, endIndex));
         if (history is null)
             return null;
 
