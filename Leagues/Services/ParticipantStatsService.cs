@@ -59,14 +59,22 @@ public static class ParticipantStatsService
                 return [];
             }
 
-            var conversationId = conversations[0].Id;
-            if (string.IsNullOrWhiteSpace(conversationId))
+            var championSelectConId = "";
+
+            foreach (var conversation in conversations)
+            {
+                if (!(conversation.Type == "championSelect"))
+                    continue;
+                championSelectConId = conversation.Id;
+            }
+
+            if (string.IsNullOrWhiteSpace(championSelectConId))
                 return [];
 
             var participants = await LcuNet.GetJsonAsync<List<ChatParticipantDto>>(
-                LcuEndPoint.ChatConversationParticipants(conversationId), cancellationToken) ?? [];
+                LcuEndPoint.ChatConversationParticipants(championSelectConId), cancellationToken) ?? [];
             var stats = await Task.WhenAll(participants
-                .Select(participant => parser.ParseChatParticipantAsync(participant)));
+                .Select(parser.ParseChatParticipantAsync));
             return [.. stats.OfType<ParticipantStats>()];
         }
     }
