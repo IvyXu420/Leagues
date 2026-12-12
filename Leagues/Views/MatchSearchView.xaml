@@ -24,7 +24,7 @@
             Style="{StaticResource MaterialDesignOutlinedTextBox}"
             materialDesign:HintAssist.Hint="Player Name"
             materialDesign:HintAssist.HelperText="Search for the player's recent matches"
-            materialDesign:HintAssist.HelperTextFontSize="14"
+            materialDesign:HintAssist.HelperTextFontSize="12"
             KeyDown="QueryMatch_OnEnterKeyDown"
             HorizontalAlignment="Stretch"
             Height="50" />
