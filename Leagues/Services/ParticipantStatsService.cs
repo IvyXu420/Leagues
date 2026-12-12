@@ -30,12 +30,12 @@ public static class ParticipantStatsService
 
         public async Task<IReadOnlyList<ParticipantStats>> Get()
         {
-            if (ingame)
+            if (!ingame)
                 return await GetStatsChampSelectAsync();
-            return await GetStatsLiveDataAsync();
+            return await GetStatsInGameAsync();
         }
 
-        private async Task<IReadOnlyList<ParticipantStats>> GetStatsLiveDataAsync
+        private async Task<IReadOnlyList<ParticipantStats>> GetStatsInGameAsync
             ()
         {
             var participants = await LcuNet.GetJsonAsync<List<LiveDataParticipantDto>>(
