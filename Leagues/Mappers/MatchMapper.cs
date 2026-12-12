@@ -21,7 +21,7 @@ public static class MatchMapper
             return res;
 
         // Not in the cache, then fetch them from the LCU API.
-        var history = await LcuNet.GetJsonAsync<MatchHistoryDto>(LcuEndPoint.MatchHistory(playerName, begIndex, endIndex));
+        var history = await LcuNet.GetJsonAsync<MatchHistoryDto>(LcuEndPoint.MatchHistory(summoner.Puuid, begIndex, endIndex));
         if (history is null)
             return null;
 
